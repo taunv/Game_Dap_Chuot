@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Đập Chuột 3D Pro</title>
+    <link rel="stylesheet" href="style_whack.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>🔨 Đập Thú Cưng 🐾</h1>
+        
+        <div class="header-ui">
+            <div class="score-box">Điểm: <span class="score">0</span></div>
+            <button onclick="startGame()" class="start-btn">BẮT ĐẦU!</button>
+            <div class="time-box">Thời gian: <span class="time-left">30</span>s</div>
+        </div>
+
+        <div class="game-grid">
+            <div class="hole hole1"><div class="mole"></div></div>
+            <div class="hole hole2"><div class="mole"></div></div>
+            <div class="hole hole3"><div class="mole"></div></div>
+            <div class="hole hole4"><div class="mole"></div></div>
+            <div class="hole hole5"><div class="mole"></div></div>
+            <div class="hole hole6"><div class="mole"></div></div>
+            <div class="hole hole7"><div class="mole"></div></div>
+            <div class="hole hole8"><div class="mole"></div></div>
+            <div class="hole hole9"><div class="mole"></div></div>
+            <div class="hole hole10"><div class="mole"></div></div>
+            <div class="hole hole11"><div class="mole"></div></div>
+            <div class="hole hole12"><div class="mole"></div></div>
+            <div class="hole hole13"><div class="mole"></div></div>
+            <div class="hole hole14"><div class="mole"></div></div>
+            <div class="hole hole15"><div class="mole"></div></div>
+            <div class="hole hole16"><div class="mole"></div></div>
+        </div>
+    </div>
+
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 id="modal-title">HẾT GIỜ!</h2>
+            <div class="modal-score">
+                Điểm của bạn:<br>
+                <span id="final-score">0</span>
+            </div>
+            <p id="modal-message">Bạn làm tốt lắm!</p>
+            <button onclick="closeModalAndRestart()" class="restart-btn">CHƠI LẠI NGAY 🔄</button>
+        </div>
+    </div>
+
+    <audio id="hitSound" src="https://assets.mixkit.co/sfx/preview/mixkit-cartoon-punch-2149.mp3"></audio>
+    <audio id="popSound" src="https://assets.mixkit.co/sfx/preview/mixkit-quick-jump-arcade-game-239.mp3"></audio>
+    <audio id="bgMusic" loop src="https://assets.mixkit.co/music/preview/mixkit-game-level-music-689.mp3"></audio>
+
+    <script src="script_whack.js"></script>
+</body>
+</html>

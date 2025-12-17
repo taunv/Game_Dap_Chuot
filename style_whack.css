@@ -1,0 +1,188 @@
+:root {
+    --primary-color: #ffca28;
+    --hole-color: #5d4037;
+    --bg-color: #81d4fa;
+    /* Hình ảnh mặc định (Hamster) */
+    --mole-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐹</text></svg>");
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Bungee', cursive;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle, #ffffff 10%, transparent 10%), 
+                      radial-gradient(circle, #ffffff 10%, transparent 10%);
+    background-size: 50px 50px;
+    background-position: 0 0, 25px 25px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-container {
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+}
+
+h1 {
+    color: #d32f2f;
+    font-size: 2.5rem;
+    text-shadow: 3px 3px 0px #fff;
+    margin-bottom: 20px;
+}
+
+.header-ui {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.1);
+    font-size: 1.1rem;
+}
+
+.score, .time-left { color: #d32f2f; font-size: 1.5rem; }
+
+.start-btn {
+    padding: 10px 25px;
+    font-family: 'Bungee', cursive;
+    font-size: 1.1rem;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #2E7D32;
+    transition: all 0.1s;
+}
+.start-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #2E7D32; }
+.start-btn:disabled { background-color: #ccc; box-shadow: none; cursor: not-allowed; }
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    background: #795548;
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: inset 0 -10px 0 rgba(0,0,0,0.3), 0 10px 20px rgba(0,0,0,0.2);
+    border-bottom: 10px solid #4e342e;
+}
+
+.hole {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background: var(--hole-color);
+    border-radius: 50%;
+    box-shadow: inset 0 10px 20px rgba(0,0,0,0.5);
+    border: 4px solid #8d6e63;
+}
+
+/* --- MOLE STYLE MỚI --- */
+.mole {
+    width: 90%;
+    height: 90%;
+    position: absolute;
+    top: 100%; 
+    left: 5%;
+    /* Dùng biến CSS để thay đổi hình */
+    background-image: var(--mole-image); 
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: contain;
+    transition: top 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: crosshair;
+}
+
+.hole.up .mole { top: 0; }
+
+.mole.whacked {
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>😵</text></svg>") !important;
+    pointer-events: none;
+    transition: top 0.1s;
+}
+
+/* --- POPUP MODAL STYLE --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    transition: opacity 0.3s;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transform: scale(1);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 5px solid #ffca28;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-score {
+    font-size: 1.5rem;
+    color: #555;
+    margin: 20px 0;
+}
+
+#final-score {
+    font-size: 4rem;
+    color: #d32f2f;
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+#modal-message {
+    font-size: 1.2rem;
+    color: #777;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.restart-btn {
+    padding: 15px 40px;
+    background: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Bungee', cursive;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #1976D2;
+    transition: transform 0.1s;
+}
+
+.restart-btn:hover { background: #42A5F5; }
+.restart-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #1976D2; }
+
+@media (max-width: 500px) {
+    .game-grid { gap: 5px; padding: 10px; }
+    .hole { border-width: 3px; }
+}
